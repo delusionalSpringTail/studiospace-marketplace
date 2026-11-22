@@ -10,6 +10,7 @@ import {
   Loader2,
   Zap,
   Mail,
+  MoveUpRight,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { uploadImageToImgBB } from "@/lib/imgbb";
@@ -22,6 +23,7 @@ import {
 import { ImageUploader } from "./image-uploader";
 import { AmenitiesSelector } from "./amenities-selector";
 import { StudioLivePreview } from "./studio-live-preview";
+import Link from "next/link";
 
 const INITIAL_FORM_STATE: StudioFormState = {
   title: "",
@@ -47,7 +49,7 @@ export function AddStudioForm() {
 
   const updateField = <K extends keyof StudioFormState>(
     key: K,
-    value: StudioFormState[K]
+    value: StudioFormState[K],
   ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) {
@@ -73,7 +75,10 @@ export function AddStudioForm() {
   const handleRemoveImage = (id: string) => {
     setImages((prev) => {
       const target = prev.find((img) => img.id === id);
-      if (target?.source === "upload" && target.previewUrl.startsWith("blob:")) {
+      if (
+        target?.source === "upload" &&
+        target.previewUrl.startsWith("blob:")
+      ) {
         URL.revokeObjectURL(target.previewUrl);
       }
       return prev.filter((img) => img.id !== id);
@@ -93,7 +98,7 @@ export function AddStudioForm() {
     setForm((prev) => {
       if (
         prev.amenities.some(
-          (item) => item.toLowerCase() === amenity.toLowerCase()
+          (item) => item.toLowerCase() === amenity.toLowerCase(),
         )
       ) {
         toast("Amenity already added.");
@@ -159,7 +164,7 @@ export function AddStudioForm() {
             return await uploadImageToImgBB(item.file);
           }
           return item.previewUrl;
-        })
+        }),
       );
 
       const payload: NewStudioPayload = {
@@ -179,24 +184,22 @@ export function AddStudioForm() {
         createdAt: new Date().toISOString(),
       };
 
-      
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/add-studio`,{
-        method:"POST",
-        headers:{
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/add-studio`, {
+        method: "POST",
+        headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
-      
+
       const data = await res.json();
       console.log(data);
-      
-      
+
       // console.log("New Studio Listing Submitted:", payload);
       // toast.success("Studio data prepared! Check console for submitted payload.");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to upload studio images."
+        err instanceof Error ? err.message : "Failed to upload studio images.",
       );
     } finally {
       setIsSubmitting(false);
@@ -211,13 +214,18 @@ export function AddStudioForm() {
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Add a New Studio
           </h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            List your creative workspace for photographers, filmmakers,
-            musicians, and creators.
-          </p>
+          <div className="mt-1.5 text-sm text-muted-foreground flex gap-1">
+            Edit, Update, Delete at
+            <div className="text-amber-400 flex gap-1 text-sm">
+              <Link href={"/bookings"}>
+                Booking
+              </Link>
+              <MoveUpRight className="w-4 h-4"/>
+            </div>
+          </div>
 
           {/* Logged-in Host Email Pill */}
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground">
+          <div className="mt-4 inline-flex items-center gap-2 rounded border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground">
             <Mail className="h-3.5 w-3.5 text-[#15803d] dark:text-emerald-400" />
             <span>
               Publishing as:{" "}
