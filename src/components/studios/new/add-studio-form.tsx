@@ -179,8 +179,21 @@ export function AddStudioForm() {
         createdAt: new Date().toISOString(),
       };
 
-      console.log("New Studio Listing Submitted:", payload);
-      toast.success("Studio data prepared! Check console for submitted payload.");
+      
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/add-studio`,{
+        method:"POST",
+        headers:{
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload)
+      });
+      
+      const data = await res.json();
+      console.log(data);
+      
+      
+      // console.log("New Studio Listing Submitted:", payload);
+      // toast.success("Studio data prepared! Check console for submitted payload.");
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : "Failed to upload studio images."
