@@ -169,7 +169,11 @@ export function AddStudioForm() {
 
       const payload: NewStudioPayload = {
         title: form.title.trim(),
-        category: form.category,
+        category: form.category
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, ""),
         capacity: Number(form.capacity),
         hourlyRate: Number(form.hourlyRate),
         securityDeposit: Number(form.securityDeposit) || 0,
