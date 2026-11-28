@@ -184,6 +184,7 @@ export function AddStudioForm() {
         createdAt: new Date().toISOString(),
       };
 
+      // data send to backend
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/add-studio`, {
         method: "POST",
         headers: {
