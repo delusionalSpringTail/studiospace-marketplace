@@ -45,10 +45,7 @@ export function StudioDetailsView({ studio }: StudioDetailsViewProps) {
             <span>Back to all studios</span>
           </Link>
 
-          <StudioOwnerActions
-            studioId={studioId}
-            hostEmail={studio.hostEmail}
-          />
+          <StudioOwnerActions studio={studio} />
         </div>
 
         {/* Title & Location Header */}
