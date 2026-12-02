@@ -65,10 +65,18 @@ export function StudioBookingCard({ studio }: StudioBookingCardProps) {
         totalAmount,
       };
 
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/booking`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(bookingPayload),
+      });
 
       toast.success(
-        `Booking initiated for ${hours} hr${hours > 1 ? "s" : ""} on ${date}!`
+        `Booking initiated for ${hours} hr${hours > 1 ? "s" : ""} on ${date}!`,
       );
+      router.push("/dashboard/bookings");
     } finally {
       setIsBooking(false);
     }

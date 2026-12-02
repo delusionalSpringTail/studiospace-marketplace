@@ -192,8 +192,6 @@ export function AddStudioForm() {
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
-
       toast.success("New Studio Listing Submitted");
       router.push("/studios");
     } catch (err) {
