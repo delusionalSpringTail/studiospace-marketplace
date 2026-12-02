@@ -144,12 +144,6 @@ export function AddStudioForm() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!session?.user?.email) {
-      toast.error("You must be logged in to publish a studio.");
-      router.push("/login?callbackUrl=/studios/new");
-      return;
-    }
-
     if (!validate()) {
       toast.error("Please fix the highlighted fields before submitting.");
       return;
@@ -183,9 +177,9 @@ export function AddStudioForm() {
         images: resolvedUrls as [string, string, string],
         amenities: form.amenities,
         overview: form.overview.trim(),
-        hostEmail: session.user.email,
-        hostName: session.user.name || "Host",
-        hostImage:session.user.image,
+        hostEmail: session?.user?.email || "",
+        hostName: session?.user?.name || "Host",
+        hostImage: session?.user?.image || undefined,
         createdAt: new Date().toISOString(),
       };
 
@@ -201,8 +195,8 @@ export function AddStudioForm() {
       const data = await res.json();
       console.log(data);
 
-      // console.log("New Studio Listing Submitted:", payload);
-      // toast.success("Studio data prepared! Check console for submitted payload.");
+      toast.success("New Studio Listing Submitted");
+      router.push("/studios");
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : "Failed to upload studio images.",

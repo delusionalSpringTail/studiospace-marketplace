@@ -31,7 +31,7 @@ export function StudioGallery({ images, title }: StudioGalleryProps) {
 
   if (validImages.length === 0) {
     return (
-      <div className="flex aspect-[16/9] max-h-[440px] w-full flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-muted/60 text-muted-foreground">
+      <div className="flex aspect-video max-h-110 w-full flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-muted/60 text-muted-foreground">
         <ImageIcon className="h-8 w-8 opacity-50" />
         <span className="text-sm font-medium">No studio images available</span>
       </div>
@@ -39,9 +39,9 @@ export function StudioGallery({ images, title }: StudioGalleryProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5 lg:h-[460px] xl:h-[520px] overflow-hidden rounded-2xl sm:rounded-3xl">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5 lg:h-115 xl:h-130 overflow-hidden rounded-2xl sm:rounded-3xl">
       {/* Left: Primary Active Image (8 Columns) */}
-      <div className="lg:col-span-8 relative aspect-[16/10] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl border border-border/80 bg-muted">
+      <div className="lg:col-span-8 relative aspect-16/10 lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl border border-border/80 bg-muted">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={validImages[safeIndex]}
@@ -87,7 +87,7 @@ export function StudioGallery({ images, title }: StudioGalleryProps) {
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-label={`Select photo ${idx + 1}`}
-              className={`cursor-pointer relative aspect-[16/10] lg:aspect-auto lg:min-h-0 h-full w-full overflow-hidden rounded-xl sm:rounded-2xl border-2 transition-all ${
+              className={`cursor-pointer relative aspect-16/10 lg:aspect-auto lg:min-h-0 h-full w-full overflow-hidden rounded-xl sm:rounded-2xl border-2 transition-all ${
                 isSelected
                   ? "border-[#15803d] dark:border-emerald-400 ring-2 ring-emerald-500/25"
                   : "border-transparent opacity-75 hover:opacity-100"
