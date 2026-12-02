@@ -2,6 +2,7 @@
 
 import { signIn } from "@/lib/auth-client";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/router";
 import React from "react";
 import toast from "react-hot-toast";
 
@@ -21,7 +22,7 @@ export function SocialAuthButtons({ isLoading = false }: SocialAuthButtonsProps)
         provider: "google",
         callbackURL: callbackUrl,
       });
-      toast.success("Login Successful");
+      
     } catch {
       toast.error("Failed to sign in with Google");
     }

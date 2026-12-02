@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Studio } from "@/components/studios/studio-types";
 import { StudioCard } from "@/components/studios/studio-card";
+import { connection } from "next/server";
 
 export function FeaturedStudiosSkeleton() {
   return (
@@ -38,6 +39,8 @@ export function FeaturedStudiosSkeleton() {
 }
 
 export async function FeaturedStudios() {
+await connection();
+
   let topStudios: Studio[] = [];
 
   try {

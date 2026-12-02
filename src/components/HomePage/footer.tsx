@@ -27,7 +27,7 @@ const CATEGORY_LINKS = [
 
 const PLATFORM_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "About StudioSpace", href: "/#about" },
+  { label: "About StudioSpace", href: "/#about-us" },
   { label: "Host Guidelines & FAQ", href: "/#faq" },
   { label: "Sign In / Register", href: "/login" },
 ];

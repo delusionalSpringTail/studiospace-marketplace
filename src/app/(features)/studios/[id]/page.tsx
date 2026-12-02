@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Building2, ArrowLeft } from "lucide-react";
 import { Studio } from "@/components/studios/studio-types";
 import { StudioDetailsView } from "@/components/studios/details/studio-details-view";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 function StudioDetailSkeleton() {
   return (
@@ -14,7 +16,7 @@ function StudioDetailSkeleton() {
           <div className="h-9 w-2/3 rounded-xl bg-muted" />
           <div className="h-4 w-1/2 rounded bg-muted" />
         </div>
-        <div className="aspect-[16/9] max-h-[420px] w-full rounded-3xl bg-muted" />
+        <div className="aspect-video max-h-105 w-full rounded-3xl bg-muted" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 h-72 rounded-3xl bg-card border border-border" />
           <div className="lg:col-span-5 h-80 rounded-3xl bg-card border border-border" />
@@ -33,14 +35,22 @@ async function StudioDetailLoader({
   let studio: Studio | null = null;
 
   try {
+    const tokenRes = await auth.api.getToken({
+      headers: await headers(),
+    });
+    const jwtToken = tokenRes?.token;
+
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
     const res = await fetch(`${apiUrl}/studio/id/${id}`, {
       cache: "no-store",
+      headers: {
+        authorization: `Bearer ${jwtToken}`,
+      },
     });
 
     if (res.ok) {
-      const data = await res.json();
-      studio = data?.studio || data?.data || data || null;
+      const result = await res.json();
+      studio = result?.studio || result?.data || result || null;
     }
   } catch (error) {
     console.error("Failed to fetch studio details:", error);
