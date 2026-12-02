@@ -5,6 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/HomePage/Navbar";
+import { Footer } from "@/components/HomePage/footer";
 export const instant = false
 
 const poppins = Poppins({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Navbar></Navbar>
           {children}
+          <Footer></Footer>
           <Toaster />
         </ThemeProvider>
       </body>

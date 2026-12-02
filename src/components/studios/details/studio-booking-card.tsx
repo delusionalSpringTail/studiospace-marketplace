@@ -65,7 +65,7 @@ export function StudioBookingCard({ studio }: StudioBookingCardProps) {
         totalAmount,
       };
 
-      console.log("Booking Request:", bookingPayload);
+
       toast.success(
         `Booking initiated for ${hours} hr${hours > 1 ? "s" : ""} on ${date}!`
       );

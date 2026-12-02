@@ -193,7 +193,6 @@ export function AddStudioForm() {
       });
 
       const data = await res.json();
-      console.log(data);
 
       toast.success("New Studio Listing Submitted");
       router.push("/studios");
