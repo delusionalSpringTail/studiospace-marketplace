@@ -18,6 +18,24 @@ export interface StudioFormState {
   overview: string;
 }
 
+export interface StudioBooking {
+  _id?: string;
+  id?: string;
+  studioId: string;
+  studioTitle: string;
+  hostEmail?: string;
+  guestEmail: string;
+  guestName?: string;
+  date: string;
+  startTime: string;
+  hours: number;
+  hourlyRate: number;
+  securityDeposit?: number;
+  totalAmount: number;
+  status?: string;
+  createdAt?: string;
+}
+
 export interface NewStudioPayload {
   title: string;
   category: string;
