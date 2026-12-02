@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import toast from "react-hot-toast";
 import { CalendarCheck2, Building2, Compass } from "lucide-react";
 import { BookingRowCard } from "./booking-row-card";
 import { StudioBooking } from "../studios/new/type";
@@ -17,12 +18,11 @@ export function BookingsManager({
   initialBookings = [],
   guestEmail,
 }: BookingsManagerProps) {
+  const [bookings, setBookings] = useState<StudioBooking[]>(() =>
+    Array.isArray(initialBookings) ? initialBookings : []
+  );
   const [filter, setFilter] = useState<BookingFilter>("all");
 
-  const bookings = useMemo(
-    () => (Array.isArray(initialBookings) ? initialBookings : []),
-    [initialBookings],
-  );
   const todayStr = new Date().toISOString().split("T")[0];
 
   const filteredBookings = useMemo(() => {
@@ -34,6 +34,29 @@ export function BookingsManager({
     }
     return bookings;
   }, [bookings, filter, todayStr]);
+
+  const handleCancelBooking = async (bookingId: string) => {
+    try {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const res = await fetch(`${apiUrl}/booking/${bookingId}`, {
+        method: "DELETE",
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to cancel booking.");
+      }
+
+      setBookings((prev) =>
+        prev.filter((item) => (item._id || item.id) !== bookingId)
+      );
+      toast.success("Booking cancelled.");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Could not cancel booking."
+      );
+    }
+  };
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-zinc-50/70 dark:bg-zinc-950 text-foreground py-8 sm:py-12 transition-colors">
@@ -105,6 +128,7 @@ export function BookingsManager({
                   `${booking.studioId}-${booking.date}-${index}`
                 }
                 booking={booking}
+                onCancel={handleCancelBooking}
               />
             ))}
           </div>
