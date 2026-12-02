@@ -10,7 +10,7 @@ import {
   Clock,
   Users,
   ArrowRight,
-  Loader2,
+  Loader,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { Studio } from "../studio-types";
@@ -191,7 +191,7 @@ export function StudioBookingCard({ studio }: StudioBookingCardProps) {
         >
           {isBooking ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader className="h-4 w-4 animate-spin" />
               <span>Processing...</span>
             </>
           ) : (

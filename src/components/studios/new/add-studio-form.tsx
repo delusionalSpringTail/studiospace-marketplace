@@ -7,10 +7,10 @@ import {
   Users,
   DollarSign,
   MapPin,
-  Loader2,
   Zap,
   Mail,
   MoveUpRight,
+  Loader,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { uploadImageToImgBB } from "@/lib/imgbb";
@@ -511,7 +511,7 @@ export function AddStudioForm() {
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="h-5 w-5 animate-spin" />
+                <Loader className="h-5 w-5 animate-spin" />
                 <span>Uploading Images &amp; Publishing...</span>
               </>
             ) : (

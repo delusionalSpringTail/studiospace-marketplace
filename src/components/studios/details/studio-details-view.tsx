@@ -14,12 +14,14 @@ import {
 import { Studio, formatCategoryLabel } from "../studio-types";
 import { StudioGallery } from "./studio-gallery";
 import { StudioBookingCard } from "./studio-booking-card";
+import { StudioOwnerActions } from "./studio-owner-actions";
 
 interface StudioDetailsViewProps {
   studio: Studio;
 }
 
 export function StudioDetailsView({ studio }: StudioDetailsViewProps) {
+  const studioId = studio._id || studio.id || "";
   const amenities = Array.isArray(studio.amenities) ? studio.amenities : [];
   const hostInitial = (studio.hostName?.trim().charAt(0) || "H").toUpperCase();
   const listedDate = studio.createdAt
@@ -33,8 +35,8 @@ export function StudioDetailsView({ studio }: StudioDetailsViewProps) {
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-zinc-50/70 dark:bg-zinc-950 text-foreground transition-colors">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
-        {/* Top Back Navigation */}
-        <div>
+        {/* Top Navigation & Owner Actions Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/studios"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -42,6 +44,11 @@ export function StudioDetailsView({ studio }: StudioDetailsViewProps) {
             <ArrowLeft className="h-4 w-4" />
             <span>Back to all studios</span>
           </Link>
+
+          <StudioOwnerActions
+            studioId={studioId}
+            hostEmail={studio.hostEmail}
+          />
         </div>
 
         {/* Title & Location Header */}

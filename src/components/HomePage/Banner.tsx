@@ -94,10 +94,6 @@ export default function Banner() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Editorial Copy & CTAs */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-600/10 dark:border-emerald-400/20 dark:bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#15803d] dark:text-emerald-400">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Hourly Creative Spaces</span>
-            </span>
 
             <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-foreground leading-[1.1]">
               Create Within{" "}
