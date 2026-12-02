@@ -145,7 +145,7 @@ export function StudioCard({ studio }: StudioCardProps) {
         </div>
       </div>
 
-      {/* Card Footer: Price + Book Now Button */}
+      {/* Card Footer: Price + Detail Button */}
       <div className="px-5 pb-5 pt-3.5 border-t border-border/70 flex items-center justify-between gap-3">
         <div>
           <span className="text-lg font-bold text-foreground">
@@ -158,7 +158,7 @@ export function StudioCard({ studio }: StudioCardProps) {
           href={`/studios/${studioId}`}
           className="inline-flex items-center gap-1.5 rounded-xl bg-[#15803d] hover:bg-[#166534] dark:bg-emerald-600 dark:hover:bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-2xs transition-all duration-200 hover:translate-x-0.5 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
         >
-          <span>Book Now</span>
+          <span>Detail</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

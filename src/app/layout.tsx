@@ -5,6 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/HomePage/Navbar";
+export const instant = false
 
 const poppins = Poppins({
   variable: "--font-poppins",

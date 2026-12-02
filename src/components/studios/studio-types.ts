@@ -14,6 +14,7 @@ export interface Studio {
   overview?: string;
   hostEmail?: string;
   hostName?: string;
+  hostImage?: string;
   createdAt?: string;
 }
 

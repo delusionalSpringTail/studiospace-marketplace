@@ -185,6 +185,7 @@ export function AddStudioForm() {
         overview: form.overview.trim(),
         hostEmail: session.user.email,
         hostName: session.user.name || "Host",
+        hostImage:session.user.image,
         createdAt: new Date().toISOString(),
       };
 

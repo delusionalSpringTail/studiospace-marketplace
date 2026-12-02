@@ -32,6 +32,7 @@ export interface NewStudioPayload {
   overview: string;
   hostEmail: string;
   hostName: string;
+  hostImage?: string | null;
   createdAt: string;
 }
 
