@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { Pencil, Trash2, Loader2 } from "lucide-react";
-import { useSession } from "@/lib/auth-client";
+import { getJwtToken, useSession } from "@/lib/auth-client";
 import { Studio } from "../studio-types";
 import { EditStudioModal } from "./edit-studio-modal";
 
@@ -41,10 +41,14 @@ export function StudioOwnerActions({ studio }: StudioOwnerActionsProps) {
     setIsDeleting(true);
 
     try {
+      const token = await getJwtToken();
       const apiUrl =
         process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
       const res = await fetch(`${apiUrl}/studio/${studioId}`, {
         method: "DELETE",
+        headers: {
+          authorization: `Bearer ${token}`,
+        },
       });
 
       if (!res.ok) {

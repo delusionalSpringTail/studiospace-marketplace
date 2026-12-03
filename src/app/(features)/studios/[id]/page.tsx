@@ -35,16 +35,16 @@ async function StudioDetailLoader({
   let studio: Studio | null = null;
 
   try {
-    const tokenRes = await auth.api.getToken({
-      headers: await headers(),
-    });
-    const jwtToken = tokenRes?.token;
+    // const tokenRes = await auth.api.getToken({
+    //   headers: await headers(),
+    // });
+    // const jwtToken = tokenRes?.token;
 
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
     const res = await fetch(`${apiUrl}/studio/id/${id}`, {
       cache: "no-store",
       headers: {
-        authorization: `Bearer ${jwtToken}`,
+        // authorization: `Bearer ${jwtToken}`,
       },
     });
 

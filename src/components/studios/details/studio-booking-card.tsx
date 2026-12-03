@@ -12,7 +12,7 @@ import {
   ArrowRight,
   Loader,
 } from "lucide-react";
-import { useSession } from "@/lib/auth-client";
+import { getJwtToken, useSession } from "@/lib/auth-client";
 import { Studio } from "../studio-types";
 
 interface StudioBookingCardProps {
@@ -65,10 +65,12 @@ export function StudioBookingCard({ studio }: StudioBookingCardProps) {
         totalAmount,
       };
 
+      const token = await getJwtToken();
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/booking`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(bookingPayload),
       });

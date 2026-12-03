@@ -12,7 +12,7 @@ import {
   MoveUpRight,
   Loader,
 } from "lucide-react";
-import { useSession } from "@/lib/auth-client";
+import { getJwtToken, useSession } from "@/lib/auth-client";
 import { uploadImageToImgBB } from "@/lib/imgbb";
 import {
   STUDIO_CATEGORIES,
@@ -183,11 +183,14 @@ export function AddStudioForm() {
         createdAt: new Date().toISOString(),
       };
 
+      const token = await getJwtToken();
+
       // data send to backend
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/add-studio`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(payload),
       });

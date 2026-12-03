@@ -8,3 +8,13 @@ export const authClient = createAuthClient({
 
 export const { signIn, signUp, signOut, updateUser, useSession } =
   createAuthClient();
+
+export async function getJwtToken(): Promise<string> {
+  const { data, error } = await authClient.token();
+
+  if (error || !data?.token) {
+    throw new Error("Session expired or unauthorized. Please log in again.");
+  }
+
+  return data.token;
+}
