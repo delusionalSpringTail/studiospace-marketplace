@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { Suspense } from "react";
 
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/HomePage/Navbar";
 import { Footer } from "@/components/HomePage/footer";
-export const instant = false
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -29,9 +29,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Navbar></Navbar>
-          {children}
-          <Footer></Footer>
+          <Suspense
+            fallback={
+              <div className="h-16 border-b border-border bg-background" />
+            }
+          >
+            <Navbar />
+          </Suspense>
+
+          <main className="flex-1">{children}</main>
+
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
+
           <Toaster />
         </ThemeProvider>
       </body>
