@@ -51,7 +51,7 @@ Follow these steps to run the client locally.
 ### 1. Clone the repository
 
 ```bash
-git clone [https://github.com/delusionalSpringTail/studiospace-marketplace.git](https://github.com/delusionalSpringTail/studiospace-marketplace.git)
+git clone https://github.com/delusionalSpringTail/studiospace-marketplace.git
 cd studiospace-marketplace
 ```
 
